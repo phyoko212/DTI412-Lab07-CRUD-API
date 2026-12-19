@@ -1,0 +1,73 @@
+{
+  "info": {
+    "name": "EventHub API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Category",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"name\": \"Web Development\"\n}"},
+        "url": "{{baseUrl}}/api/categories/"
+      }
+    },
+    {
+      "name": "Create Organizer",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"email\": \"organizer@example.com\",\n  \"password\": \"password123\",\n  \"first_name\": \"Event\",\n  \"last_name\": \"Organizer\"\n}"},
+        "url": "{{baseUrl}}/api/users/"
+      }
+    },
+    {
+      "name": "List Events",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/events/"}
+    },
+    {
+      "name": "Create Event",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"title\": \"Django Live\",\n  \"description\": \"Backend conference\",\n  \"category\": 1,\n  \"organizer\": 1,\n  \"price\": \"45.00\",\n  \"max_capacity\": 100,\n  \"start_at\": \"2026-12-20T09:00:00Z\",\n  \"end_at\": \"2026-12-20T17:00:00Z\",\n  \"is_active\": true\n}"},
+        "url": "{{baseUrl}}/api/events/"
+      }
+    },
+    {
+      "name": "Get Event",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/events/1/"}
+    },
+    {
+      "name": "Update Event",
+      "request": {
+        "method": "PATCH",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"price\": \"35.00\"\n}"},
+        "url": "{{baseUrl}}/api/events/1/"
+      }
+    },
+    {
+      "name": "Filter Affordable or Web Dev",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/events/low-price-or-webdev/"}
+    },
+    {
+      "name": "Active Events",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/events/active/"}
+    },
+    {
+      "name": "Over Capacity",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/events/over-capacity/"}
+    },
+    {
+      "name": "Delete Event",
+      "request": {"method": "DELETE", "url": "{{baseUrl}}/api/events/1/"}
+    },
+    {
+      "name": "Missing Event",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/events/999999/"}
+    }
+  ],
+  "variable": [{"key": "baseUrl", "value": "http://127.0.0.1:8000"}]
+}
