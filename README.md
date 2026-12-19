@@ -1,5 +1,8 @@
 # EventHub Django REST API
 
+**Student ID:** 240702404718  
+**Student Name:** PHYO KO KO
+
 ## Setup
 
 ```powershell
