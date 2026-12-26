@@ -8,7 +8,7 @@ from .serializers import InternshipRequestSerializer, StudentProfileSerializer
 
 
 class StudentProfileViewSet(viewsets.ModelViewSet):
-    queryset = StudentProfile.objects.select_related("user").all()
+    queryset = StudentProfile.objects.all()
     serializer_class = StudentProfileSerializer
 
 

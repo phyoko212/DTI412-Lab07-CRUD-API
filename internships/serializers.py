@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from rest_framework import serializers
 
 from .models import InternshipRequest, StudentProfile
@@ -12,7 +14,7 @@ class StudentProfileSerializer(serializers.ModelSerializer):
         fields = ["id", "student_id", "full_name", "email", "gpa", "major"]
 
     def validate_gpa(self, value):
-        if value < 2.00:
+        if value < Decimal("2.00"):
             raise serializers.ValidationError(
                 "GPA must be at least 2.00 to apply for an internship."
             )
