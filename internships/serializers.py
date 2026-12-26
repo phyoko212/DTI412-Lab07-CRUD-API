@@ -1,17 +1,24 @@
 from decimal import Decimal
 
+from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
 from .models import InternshipRequest, StudentProfile
+
+User = get_user_model()
 
 
 class StudentProfileSerializer(serializers.ModelSerializer):
     full_name = serializers.CharField(source="user.get_full_name", read_only=True)
     email = serializers.EmailField(source="user.email", read_only=True)
+    user = serializers.PrimaryKeyRelatedField(
+        queryset=User.objects.all(),
+        write_only=True,
+    )
 
     class Meta:
         model = StudentProfile
-        fields = ["id", "student_id", "full_name", "email", "gpa", "major"]
+        fields = ["id", "user", "student_id", "full_name", "email", "gpa", "major"]
 
     def validate_gpa(self, value):
         if value < Decimal("2.00"):
